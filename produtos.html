@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Guampa Forte</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mate: {
+                            light: '#3a7d22',
+                            DEFAULT: '#2c5e1a',
+                            dark: '#1e4510',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Nav -->
+    <nav class="bg-mate shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <img class="h-16 w-auto" src="IMG/image-removebg-preview.png" alt="Guampa Forte Logo">
+                    <span class="ml-3 text-white text-xl font-bold">Guampa Forte</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-4">
+                        <a href="index.html" class="text-white px-3 py-2 rounded-md text-lg font-medium hover:bg-mate-light transition">Início</a>
+                        <a href="produtos.html" class="bg-mate-light text-white px-3 py-2 rounded-md text-lg font-medium transition">Produtos</a>
+                        <a href="carrinho.html" class="text-white px-3 py-2 rounded-md text-lg font-medium hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="mr-1"></i>
+                            <span id="contador-carrinho">0</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-white hover:text-white hover:bg-mate-light focus:outline-none" id="mobile-menu-button">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="hidden md:hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-mate-light">Início</a>
+                <a href="produtos.html" class="bg-mate-light text-white block px-3 py-2 rounded-md text-base font-medium">Produtos</a>
+                <a href="carrinho.html" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-mate-light flex items-center">
+                    <i data-feather="shopping-cart" class="mr-1"></i>
+                    Carrinho (<span id="mobile-contador-carrinho">0</span>)
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Produtos -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Nossos Produtos
+                </h1>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Tudo que você precisa para o seu chimarrão
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
+                <!-- Produto 1 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/cuia_classica.png" alt="Cuia Tradicional" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Cuia Tradicional
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Artesanal em madeira</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 59,90</p>
+                        <button onclick="adicionarAoCarrinho('Cuia Tradicional', 59.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/bomba_inter.png" alt="Bomba Colorada" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Bomba Colorada
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Produto Artesanal, fabricado à mão.</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 49,90</p>
+                        <button onclick="adicionarAoCarrinho('Bomba Colorada', 49.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/bomba_normal.png" alt="Bomba de Inox" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Bomba de Inox
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Aço Inoxidável - Produto Premium</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 99,90</p>
+                        <button onclick="adicionarAoCarrinho('Bomba de Inox', 99.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/cuia_inter.png" alt="Cuia do Internacional" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Cuia do Internacional
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Cuia dos colorados</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 19,90</p>
+                        <button onclick="adicionarAoCarrinho('Cuia do Internacional', 19.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 5 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/cuia_gremio.png" alt="Cuia do Grêmio" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Cuia do Grêmio
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Cuia dos gremistas</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 129,90</p>
+                        <button onclick="adicionarAoCarrinho('Cuia do Grêmio', 129.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 6 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/garrafa_gremio.png" alt="Garrafa do Grêmio" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Garrafa do Grêmio
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Garrafa de 1 Litro - 24h quente</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 89,90</p>
+                        <button onclick="adicionarAoCarrinho('Garrafa do Grêmio', 89.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 7 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/garrafa_inter.png" alt="Garrafa do Internacional" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Garrafa do Internacional
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Garrafa de 1 Litro - 24h quente</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 149,90</p>
+                        <button onclick="adicionarAoCarrinho('Garrafa do Internacional', 149.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto 8 -->
+                <div class="group relative bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="w-full min-h-80 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+                        <img src="IMG/bomba_gremio.png" alt="Bomba Tricolor" class="w-full h-full object-center object-cover lg:w-full lg:h-full">
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            Bomba Tricolor
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">Produto Artesanal, fabricado à mão.</p>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold text-mate">R$ 49,90</p>
+                        <button onclick="adicionarAoCarrinho('Bomba Tricolor', 49.90)" class="bg-mate text-white px-4 py-2 rounded-md hover:bg-mate-light transition flex items-center">
+                            <i data-feather="shopping-cart" class="w-4 h-4 mr-1"></i>
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+                <div class="space-y-8 xl:col-span-1">
+                    <img class="h-10" src="IMG/image-removebg-preview.png" alt="Guampa Forte">
+                    <p class="text-gray-300 text-base">
+                        Tudo para o seu chimarrão com a melhor qualidade.
+                    </p>
+                </div>
+                <div class="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+                    <div class="md:grid md:grid-cols-2 md:gap-8">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">
+                                Navegação
+                            </h3>
+                            <ul class="mt-4 space-y-4">
+                                <li>
+                                    <a href="index.html" class="text-base text-gray-400 hover:text-white">
+                                        Início
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="produtos.html" class="text-base text-gray-400 hover:text-white">
+                                        Produtos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="carrinho.html" class="text-base text-gray-400 hover:text-white">
+                                        Carrinho
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <p class="text-base text-gray-400 text-center">
+                    &copy; 2025 Guampa Forte. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Feather icons
+        feather.replace();
+    </script>
+    <script src="/script/script.js"></script>
+</body>
+</html>
